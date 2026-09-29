@@ -1387,6 +1387,14 @@ function pageBooking() {
       return (state.year - now.getFullYear()) * 12 + (state.month - (now.getMonth() + 1));
     }
 
+    // Ως πόσους μήνες μπροστά πάει το ‹›. Το όριο σε ημέρες το ορίζει το n8n (MAX_DAYS_AHEAD).
+    function maxMonthOffset() {
+      var days = (state.catalog && state.catalog.maxDaysAhead) || 60;
+      var now = new Date();
+      var last = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days);
+      return (last.getFullYear() - now.getFullYear()) * 12 + (last.getMonth() - now.getMonth());
+    }
+
     function renderCalendar() {
       var s = state.service;
       var mins = state.duration || (s.minutes + (state.prep ? 0 : s.prepExtra));
@@ -1401,7 +1409,7 @@ function pageBooking() {
         '<div class="bk-cal-head">' +
         '<button type="button" class="bk-nav" id="bkPrev"' + (off <= 0 ? ' disabled' : '') + ' aria-label="Προηγούμενος μήνας">‹</button>' +
         '<span class="bk-month">' + MONTHS[state.month - 1] + ' ' + state.year + '</span>' +
-        '<button type="button" class="bk-nav" id="bkNext"' + (off >= 2 ? ' disabled' : '') + ' aria-label="Επόμενος μήνας">›</button>' +
+        '<button type="button" class="bk-nav" id="bkNext"' + (off >= maxMonthOffset() ? ' disabled' : '') + ' aria-label="Επόμενος μήνας">›</button>' +
         '</div><div class="bk-dow">';
       for (var d = 0; d < 7; d++) { h += '<span>' + DOW[d] + '</span>'; }
       h += '</div><div class="bk-grid">';
