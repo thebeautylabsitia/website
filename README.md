@@ -363,5 +363,5 @@ node build/build.mjs
 τα στοιχεία, παρακάμπτοντας τα reveal-on-scroll animations.
 
 ```
-Made by CLINICBRAIN — https://clinicbrain.gr/
+Made by ASTRA — https://astramarketing.gr/
 ```
